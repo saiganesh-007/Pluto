@@ -520,7 +520,10 @@ export const SolarCanvasContainer: React.FC<SolarCanvasContainerProps> = ({
               className="relative w-full flex items-center justify-center overflow-visible"
               style={{ height: 'clamp(10rem, 16vw, 15rem)' }}
             >
-              {HERO_QUOTES.map((quote, idx) => (
+              {HERO_QUOTES.map((quote, idx) => {
+                const HeadingTag = idx === 0 ? 'h1' : 'div';
+
+                return (
                 <div
                   key={idx}
                   ref={(el) => { quoteLayerRefs.current[idx] = el; }}
@@ -531,9 +534,7 @@ export const SolarCanvasContainer: React.FC<SolarCanvasContainerProps> = ({
                     visibility: idx === 0 ? 'visible' : 'hidden',
                   }}
                 >
-                  <div
-                    role={idx === 0 ? 'heading' : undefined}
-                    aria-level={idx === 0 ? 1 : undefined}
+                  <HeadingTag
                     className="font-space font-extrabold uppercase text-center"
                     style={{
                       color: '#F7F5F0',
@@ -581,9 +582,10 @@ export const SolarCanvasContainer: React.FC<SolarCanvasContainerProps> = ({
                     >
                       {quote.lines[1]}
                     </span>
-                  </div>
+                  </HeadingTag>
                 </div>
-              ))}
+                );
+              })}
             </div>
 
             {/* Divider */}

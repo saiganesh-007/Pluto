@@ -103,11 +103,17 @@ export const ProcessSection: React.FC = () => {
     }
   }, [activeStep]);
 
-  // Respect prefers-reduced-motion
-  const prefersReduced = useRef(
-    typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  ).current;
+  // Read the motion preference after hydration to keep server and client markup in sync.
+  const [prefersReduced, setPrefersReduced] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const updatePreference = () => setPrefersReduced(mediaQuery.matches);
+
+    updatePreference();
+    mediaQuery.addEventListener('change', updatePreference);
+    return () => mediaQuery.removeEventListener('change', updatePreference);
+  }, []);
 
   return (
     <section
