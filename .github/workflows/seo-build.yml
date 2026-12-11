@@ -1,6 +1,8 @@
 name: SEO build validation
 
 on:
+  push:
+    branches: [seo/advanced-technical-seo]
   pull_request:
     branches: [main]
     paths:
